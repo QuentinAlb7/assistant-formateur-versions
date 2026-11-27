@@ -1,6 +1,6 @@
 {
-  "version": "0.5.0",
-  "fichier": "AssistantFormateur-Setup-0.5.0.exe",
-  "sha256": "de166e46bb275e36e13e44dd82827f70021c2ab9933feae2804db2f6ee200c8e",
-  "notes": "Nouvel onglet Impression (documents à imprimer des 15 prochains jours, bouton Ouvrir) et pastille P bordeaux sur les séances imprimées."
+  "version": "0.5.1",
+  "fichier": "AssistantFormateur-Setup-0.5.1.exe",
+  "sha256": "b9c18a72aa8649397dafc62bc4afa22abfcd151b959f9d7dd6cd67b9c98ba432",
+  "notes": "Impression : le choix des documents s'ouvre directement dans le dossier du niveau, ou dans TP Atelier pour une séance d'atelier."
 }
