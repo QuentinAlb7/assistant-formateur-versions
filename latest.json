@@ -1,6 +1,6 @@
 {
-  "version": "0.4.2",
-  "fichier": "AssistantFormateur-Setup-0.4.2.exe",
-  "sha256": "44baa60d014eca1c8a35f18f812ae3f87a5f4510764f81a24a8d60ad03207ab8",
-  "notes": "Passage au nouveau compte GitHub QuentinAlb7 : les mises à jour automatiques fonctionnent à nouveau."
+  "version": "0.5.0",
+  "fichier": "AssistantFormateur-Setup-0.5.0.exe",
+  "sha256": "de166e46bb275e36e13e44dd82827f70021c2ab9933feae2804db2f6ee200c8e",
+  "notes": "Nouvel onglet Impression (documents à imprimer des 15 prochains jours, bouton Ouvrir) et pastille P bordeaux sur les séances imprimées."
 }
