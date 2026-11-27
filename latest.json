@@ -1,6 +1,6 @@
 {
-  "version": "0.5.1",
-  "fichier": "AssistantFormateur-Setup-0.5.1.exe",
-  "sha256": "b9c18a72aa8649397dafc62bc4afa22abfcd151b959f9d7dd6cd67b9c98ba432",
-  "notes": "Impression : le choix des documents s'ouvre directement dans le dossier du niveau, ou dans TP Atelier pour une séance d'atelier."
+  "version": "0.6.0",
+  "fichier": "AssistantFormateur-Setup-0.6.0.exe",
+  "sha256": "c016bd6a1ddb335a92bbba0c10bc0a7c8b7f6fc38ae317d29ae4862330d84612",
+  "notes": "Paramètres › Mes classes : Impression limitée à tes classes. Impression guidée par le cahier de textes : l'app propose les fichiers des Ressources d'après le titre du cahier (extension Chrome 0.3.0 nécessaire)."
 }
