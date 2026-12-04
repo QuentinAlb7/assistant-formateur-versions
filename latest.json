@@ -1,6 +1,6 @@
 {
-  "version": "0.6.0",
-  "fichier": "AssistantFormateur-Setup-0.6.0.exe",
-  "sha256": "c016bd6a1ddb335a92bbba0c10bc0a7c8b7f6fc38ae317d29ae4862330d84612",
-  "notes": "Paramètres › Mes classes : Impression limitée à tes classes. Impression guidée par le cahier de textes : l'app propose les fichiers des Ressources d'après le titre du cahier (extension Chrome 0.3.0 nécessaire)."
+  "version": "0.7.0",
+  "fichier": "AssistantFormateur-Setup-0.7.0.exe",
+  "sha256": "b1ef95902f6729edd5c69eb5458832bba45f13faf66ef6195f8ebc6455a149ef",
+  "notes": "Nouvel onglet Classes et élèves : import des exports Yparéo, case « version formateur » par élève, nombre d'exemplaires (version élève / formateur) affiché dans Impression."
 }
