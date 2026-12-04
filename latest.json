@@ -1,6 +1,6 @@
 {
-  "version": "0.9.0",
-  "fichier": "AssistantFormateur-Setup-0.9.0.exe",
-  "sha256": "28e61b07d7589736466970fa0f18d79422f9015df71a355e9ce64661bed617ad",
-  "notes": "Titres du cahier de textes codifiés « TYPE numéro - Sujet » (COURS, EXERCICES, EVALUATION) : l'onglet Impression propose le fichier « TYPE numéro » du bon dossier, et EVALUATION crée le devoir à la date de la séance dans le tableau de notes."
+  "version": "0.10.0",
+  "fichier": "AssistantFormateur-Setup-0.10.0.exe",
+  "sha256": "57a6237ef7c55c1eca022621374df749eb029dceec631f3f7c715fcdd4935e1c",
+  "notes": "Bouton « Codes » dans Cours, Exercices et Évaluations : liste des codes du cahier de textes par niveau (lue dans les noms de fichiers), prochains numéros libres, doublons en rouge, export pour Excel."
 }
