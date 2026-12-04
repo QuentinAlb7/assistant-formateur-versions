@@ -1,6 +1,6 @@
 {
-  "version": "0.10.0",
-  "fichier": "AssistantFormateur-Setup-0.10.0.exe",
-  "sha256": "57a6237ef7c55c1eca022621374df749eb029dceec631f3f7c715fcdd4935e1c",
-  "notes": "Bouton « Codes » dans Cours, Exercices et Évaluations : liste des codes du cahier de textes par niveau (lue dans les noms de fichiers), prochains numéros libres, doublons en rouge, export pour Excel."
+  "version": "0.11.0",
+  "fichier": "AssistantFormateur-Setup-0.11.0.exe",
+  "sha256": "e8e1011f84bcb80a73053056b90fd146e629239bb69ab0ceb2c47eac5cb64063",
+  "notes": "Classes › Suivi TP : suivi des TP Atelier par séance (binômes, TP déjà faits masqués, places limitées), import de ton Excel de suivi, fiches des TP prévus dans Impression, plan de séance en image pour le cahier de textes."
 }
