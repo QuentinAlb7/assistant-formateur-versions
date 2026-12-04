@@ -1,6 +1,6 @@
 {
-  "version": "0.7.0",
-  "fichier": "AssistantFormateur-Setup-0.7.0.exe",
-  "sha256": "b1ef95902f6729edd5c69eb5458832bba45f13faf66ef6195f8ebc6455a149ef",
-  "notes": "Nouvel onglet Classes et élèves : import des exports Yparéo, case « version formateur » par élève, nombre d'exemplaires (version élève / formateur) affiché dans Impression."
+  "version": "0.8.0",
+  "fichier": "AssistantFormateur-Setup-0.8.0.exe",
+  "sha256": "fa3d18017cb1ab8514b34522b221f6c1eb6c644f5b068d2493e7e2e30eb0f90f",
+  "notes": "Tableau de notes dans Classes : devoirs (barème, coefficient), ABS / Disp., moyennes S1 et S2, année indicative ; début du semestre 2 fixé par classe."
 }
