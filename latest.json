@@ -1,6 +1,6 @@
 {
-  "version": "0.8.0",
-  "fichier": "AssistantFormateur-Setup-0.8.0.exe",
-  "sha256": "fa3d18017cb1ab8514b34522b221f6c1eb6c644f5b068d2493e7e2e30eb0f90f",
-  "notes": "Tableau de notes dans Classes : devoirs (barème, coefficient), ABS / Disp., moyennes S1 et S2, année indicative ; début du semestre 2 fixé par classe."
+  "version": "0.8.1",
+  "fichier": "AssistantFormateur-Setup-0.8.1.exe",
+  "sha256": "fc3771b6d9cc8ca02e5010a659ab77659ec1262f40a516bf9ad147a541d2043b",
+  "notes": "Tableau de notes : onglets Technologie et Atelier (une note par semestre), meilleure note en vert, moins bonne en rouge, rang des élèves par semestre et sur l'année."
 }
