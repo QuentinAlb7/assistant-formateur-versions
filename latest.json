@@ -1,6 +1,6 @@
 {
-  "version": "0.11.0",
-  "fichier": "AssistantFormateur-Setup-0.11.0.exe",
-  "sha256": "e8e1011f84bcb80a73053056b90fd146e629239bb69ab0ceb2c47eac5cb64063",
-  "notes": "Classes › Suivi TP : suivi des TP Atelier par séance (binômes, TP déjà faits masqués, places limitées), import de ton Excel de suivi, fiches des TP prévus dans Impression, plan de séance en image pour le cahier de textes."
+  "version": "0.11.1",
+  "fichier": "AssistantFormateur-Setup-0.11.1.exe",
+  "sha256": "459c8c6310829ea5cb0bd8ed49cc94d6b48181ef3524462c0ce0af94ddd37c91",
+  "notes": "Suivi TP : bouton « Dater les sessions » pour l'historique importé, lecture de tes noms de fiches (tp_1a_…, TP_Magasin), table de correspondance avec ton ancien Excel, Véhicule extérieur, séances doubles de 1re année."
 }
