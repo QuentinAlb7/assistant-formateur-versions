@@ -1,6 +1,6 @@
 {
-  "version": "0.11.1",
-  "fichier": "AssistantFormateur-Setup-0.11.1.exe",
-  "sha256": "459c8c6310829ea5cb0bd8ed49cc94d6b48181ef3524462c0ce0af94ddd37c91",
-  "notes": "Suivi TP : bouton « Dater les sessions » pour l'historique importé, lecture de tes noms de fiches (tp_1a_…, TP_Magasin), table de correspondance avec ton ancien Excel, Véhicule extérieur, séances doubles de 1re année."
+  "version": "0.11.2",
+  "fichier": "AssistantFormateur-Setup-0.11.2.exe",
+  "sha256": "9e6597ad3aab28d08fa85f069ddfa1e635bf2d702d195852b3f8d18bca7b2c0e",
+  "notes": "Suivi TP : colonnes = toutes les séances d'atelier de l'année (dès le 15 août), « Dater les sessions » sans pré-remplissage (choix dans la liste des séances ou autre date)."
 }
