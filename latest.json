@@ -1,6 +1,6 @@
 {
-  "version": "0.11.4",
-  "fichier": "AssistantFormateur-Setup-0.11.4.exe",
-  "sha256": "6da821dc0aca91d0145ec57f66e6de3f87541b897deb635cf516e0d83ab7b9bf",
-  "notes": "Suivi TP : l'import Excel place la Session N sur la N-ième séance d'atelier de l'année ; barre de défilement horizontale toujours visible sous la grille."
+  "version": "0.12.0",
+  "fichier": "AssistantFormateur-Setup-0.12.0.exe",
+  "sha256": "091c5686b43ac3b55c03b5ddb122425a4317147268870c8621fd95fbc9eb2b46",
+  "notes": "Nouvel onglet « Cahier de texte » (Ressources) : titre + texte par cours, rangés par niveau et session, boutons Copier pour Yparéo, contrôle de la codification. Suivi TP : barre de défilement en haut de la grille."
 }
