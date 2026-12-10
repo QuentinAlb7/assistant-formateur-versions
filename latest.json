@@ -1,6 +1,6 @@
 {
-  "version": "0.11.3",
-  "fichier": "AssistantFormateur-Setup-0.11.3.exe",
-  "sha256": "a253e74bf374953b7db9a80a00eb9afdbba55c8585219a06d8a155db10e342a4",
-  "notes": "Suivi TP : menu à part dans GESTION (barre de gauche) et bouton « Vider le suivi » pour réimporter un Excel proprement."
+  "version": "0.11.4",
+  "fichier": "AssistantFormateur-Setup-0.11.4.exe",
+  "sha256": "6da821dc0aca91d0145ec57f66e6de3f87541b897deb635cf516e0d83ab7b9bf",
+  "notes": "Suivi TP : l'import Excel place la Session N sur la N-ième séance d'atelier de l'année ; barre de défilement horizontale toujours visible sous la grille."
 }
