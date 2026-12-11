@@ -1,6 +1,6 @@
 {
-  "version": "0.12.0",
-  "fichier": "AssistantFormateur-Setup-0.12.0.exe",
-  "sha256": "091c5686b43ac3b55c03b5ddb122425a4317147268870c8621fd95fbc9eb2b46",
-  "notes": "Nouvel onglet « Cahier de texte » (Ressources) : titre + texte par cours, rangés par niveau et session, boutons Copier pour Yparéo, contrôle de la codification. Suivi TP : barre de défilement en haut de la grille."
+  "version": "0.12.1",
+  "fichier": "AssistantFormateur-Setup-0.12.1.exe",
+  "sha256": "08deb5261aa82b46c16ad1365e226d2ecca64f421731f216bf82e9903881a3bb",
+  "notes": "Codes courts C01 / EX01 / EV01 dans les noms de fichiers, titres Yparéo COURS01, versions APPRENTI reconnues, nombre d'exemplaires par document dans Impression."
 }
