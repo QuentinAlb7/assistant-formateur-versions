@@ -1,6 +1,6 @@
 {
-  "version": "0.13.0",
-  "fichier": "AssistantFormateur-Setup-0.13.0.exe",
-  "sha256": "219fb189eba0979e4e8c328ec9ab784dcd4164929e8826793a7dcfb8259f6539",
-  "notes": "Nouveau Glossaire (fiches avec titre, texte, catégorie et images), idées du Mémo modifiables et transformables en fiche, tâches de la To-do modifiables."
+  "version": "0.13.1",
+  "fichier": "AssistantFormateur-Setup-0.13.1.exe",
+  "sha256": "2c2899aa85ff5c7382f3a9ecd36244849c82a0a379b5dfd5f028cb7cf5e5f9fe",
+  "notes": "Échéance avec date et heure facultative sur les idées du Mémo et les tâches de la To-do."
 }
