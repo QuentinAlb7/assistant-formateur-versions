@@ -1,6 +1,6 @@
 {
-  "version": "0.13.1",
-  "fichier": "AssistantFormateur-Setup-0.13.1.exe",
-  "sha256": "2c2899aa85ff5c7382f3a9ecd36244849c82a0a379b5dfd5f028cb7cf5e5f9fe",
-  "notes": "Échéance avec date et heure facultative sur les idées du Mémo et les tâches de la To-do."
+  "version": "0.13.2",
+  "fichier": "AssistantFormateur-Setup-0.13.2.exe",
+  "sha256": "08056adfd88cb009d3be6142549d3f96c8a92d46628b8a4aab1f5f0eca675276",
+  "notes": "Échéance tapée directement dans la ligne d'ajout du Mémo et de la To-do (date, heure, Auj., Demain)."
 }
