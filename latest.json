@@ -1,8 +1,8 @@
 {
-  "version": "0.15.1",
-  "fichier": "AssistantFormateur-Setup-0.15.1.exe",
-  "sha256": "6946c4b68a2f3fb4bc6799cd70e6ad3220ebef492f25e9676020264d3ee85124",
-  "notes": "Planning : couleurs comme dans Yparéo (rouge = salle, bleu = atelier). Téléphone : grille horaire du jour, la hauteur des séances suit leur durée.",
-  "apk": "AssistantFormateur-0.15.1.apk",
-  "apkSha256": "475a07db2006f8fcd8dc843a3477cb3b15c5d53823cbc6cbc6f00468f4de9c4a"
+  "version": "0.16.0",
+  "fichier": "AssistantFormateur-Setup-0.16.0.exe",
+  "sha256": "e4b1b6821772639ae6e663daaf601c73bc974a63741cd7e581af44292edadcd6",
+  "notes": "Planning : BPP en jaune, coordination professionnelle en violet, atelier plus visible en mode sombre, liseré sur les pastilles C et P. Téléphone : bouton « Photo » dans les fiches du glossaire.",
+  "apk": "AssistantFormateur-0.16.0.apk",
+  "apkSha256": "12878b0555c38055d600ab35ea60da6aa9bfae6cf9c10e3f07f61e7b03db2175"
 }
