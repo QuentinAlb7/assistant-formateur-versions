@@ -1,7 +1,8 @@
 {
-  "version": "0.14.1",
-  "fichier": "AssistantFormateur-Setup-0.14.1.exe",
-  "sha256": "dd6c4fad5a1fe748643c04cfcfd6005564d132decdd51ba0f49bd2a976971cab",
-  "notes": "Connexion Google native sur le téléphone ; le lien iCalendar passe du PC au téléphone par la synchro.",
-  "apk": "AssistantFormateur-0.14.1.apk"
+  "version": "0.15.0",
+  "fichier": "AssistantFormateur-Setup-0.15.0.exe",
+  "sha256": "ca34979ef5d0a9daad0e3e40836a99900d7562d6550662bbaff0cf4b6e71839b",
+  "notes": "Téléphone : mises à jour proposées automatiquement par l'app. Rien ne change sur le PC.",
+  "apk": "AssistantFormateur-0.15.0.apk",
+  "apkSha256": "25e6af46c06d405dd3602a5ec12ff1f7629d60f8b9b26e2d8d9d05d88a1ae7fd"
 }
