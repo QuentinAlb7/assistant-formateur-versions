@@ -1,7 +1,7 @@
 {
-  "version": "0.14.0",
-  "fichier": "AssistantFormateur-Setup-0.14.0.exe",
-  "sha256": "fbb1177592938ecebc3128b519c791a9db2d22019ca7cc40323f3abf5ff6fa03",
-  "notes": "Synchro PC ↔ téléphone par Google Drive (réglages › Synchro PC ↔ téléphone) et première version Android.",
-  "apk": "AssistantFormateur-0.14.0.apk"
+  "version": "0.14.1",
+  "fichier": "AssistantFormateur-Setup-0.14.1.exe",
+  "sha256": "dd6c4fad5a1fe748643c04cfcfd6005564d132decdd51ba0f49bd2a976971cab",
+  "notes": "Connexion Google native sur le téléphone ; le lien iCalendar passe du PC au téléphone par la synchro.",
+  "apk": "AssistantFormateur-0.14.1.apk"
 }
