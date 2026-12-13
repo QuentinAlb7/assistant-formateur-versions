@@ -1,6 +1,7 @@
 {
-  "version": "0.13.2",
-  "fichier": "AssistantFormateur-Setup-0.13.2.exe",
-  "sha256": "08056adfd88cb009d3be6142549d3f96c8a92d46628b8a4aab1f5f0eca675276",
-  "notes": "Échéance tapée directement dans la ligne d'ajout du Mémo et de la To-do (date, heure, Auj., Demain)."
+  "version": "0.14.0",
+  "fichier": "AssistantFormateur-Setup-0.14.0.exe",
+  "sha256": "fbb1177592938ecebc3128b519c791a9db2d22019ca7cc40323f3abf5ff6fa03",
+  "notes": "Synchro PC ↔ téléphone par Google Drive (réglages › Synchro PC ↔ téléphone) et première version Android.",
+  "apk": "AssistantFormateur-0.14.0.apk"
 }
