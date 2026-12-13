@@ -1,8 +1,8 @@
 {
-  "version": "0.15.0",
-  "fichier": "AssistantFormateur-Setup-0.15.0.exe",
-  "sha256": "ca34979ef5d0a9daad0e3e40836a99900d7562d6550662bbaff0cf4b6e71839b",
-  "notes": "Téléphone : mises à jour proposées automatiquement par l'app. Rien ne change sur le PC.",
-  "apk": "AssistantFormateur-0.15.0.apk",
-  "apkSha256": "25e6af46c06d405dd3602a5ec12ff1f7629d60f8b9b26e2d8d9d05d88a1ae7fd"
+  "version": "0.15.1",
+  "fichier": "AssistantFormateur-Setup-0.15.1.exe",
+  "sha256": "6946c4b68a2f3fb4bc6799cd70e6ad3220ebef492f25e9676020264d3ee85124",
+  "notes": "Planning : couleurs comme dans Yparéo (rouge = salle, bleu = atelier). Téléphone : grille horaire du jour, la hauteur des séances suit leur durée.",
+  "apk": "AssistantFormateur-0.15.1.apk",
+  "apkSha256": "475a07db2006f8fcd8dc843a3477cb3b15c5d53823cbc6cbc6f00468f4de9c4a"
 }
