@@ -1,8 +1,8 @@
 {
-  "version": "0.16.0",
-  "fichier": "AssistantFormateur-Setup-0.16.0.exe",
-  "sha256": "e4b1b6821772639ae6e663daaf601c73bc974a63741cd7e581af44292edadcd6",
-  "notes": "Planning : BPP en jaune, coordination professionnelle en violet, atelier plus visible en mode sombre, liseré sur les pastilles C et P. Téléphone : bouton « Photo » dans les fiches du glossaire.",
-  "apk": "AssistantFormateur-0.16.0.apk",
-  "apkSha256": "12878b0555c38055d600ab35ea60da6aa9bfae6cf9c10e3f07f61e7b03db2175"
+  "version": "0.16.1",
+  "fichier": "AssistantFormateur-Setup-0.16.1.exe",
+  "sha256": "ffbae4a4e89e6401c06464c6d3330a6f1f137c5e51b3d680d5fb65218ee04f18",
+  "notes": "Nouvelle icône (logo Technopolys), synchro PC ↔ téléphone en quelques secondes, pastilles C et P bien centrées sur PC.",
+  "apk": "AssistantFormateur-0.16.1.apk",
+  "apkSha256": "8d0f0a51d81f61433099478e30f873cfe686947acdf88c3fb77f1fdd08ce662f"
 }
