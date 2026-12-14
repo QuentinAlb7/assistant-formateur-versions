@@ -10,3 +10,6 @@ Ensuite, l'app se met à jour toute seule : un bouton **Mettre à jour** appara�
 
 **Android** : sur le téléphone, ouvre `AssistantFormateur-x.y.z.apk` ci-dessus, télécharge-le (« Download raw file ») et ouvre-le ;
 autorise l'installation depuis cette source si Android le demande. Une nouvelle version s'installe par-dessus l'ancienne.
+
+**QCM** : le dossier `qcm/` contient la page web ouverte par les apprenants quand ils scannent le QR code d'une séance
+(servie par GitHub Pages). Elle ne contient aucune donnée : les réponses passent par la base Firebase du formateur.

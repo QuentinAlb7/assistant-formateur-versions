@@ -1,8 +1,8 @@
 {
-  "version": "0.16.1",
-  "fichier": "AssistantFormateur-Setup-0.16.1.exe",
-  "sha256": "ffbae4a4e89e6401c06464c6d3330a6f1f137c5e51b3d680d5fb65218ee04f18",
-  "notes": "Nouvelle icône (logo Technopolys), synchro PC ↔ téléphone en quelques secondes, pastilles C et P bien centrées sur PC.",
-  "apk": "AssistantFormateur-0.16.1.apk",
-  "apkSha256": "8d0f0a51d81f61433099478e30f873cfe686947acdf88c3fb77f1fdd08ce662f"
+  "version": "0.17.0",
+  "fichier": "AssistantFormateur-Setup-0.17.0.exe",
+  "sha256": "c581a676782c8526b8e263571a58457f6d5ebe481425288c523008a6c474b8e0",
+  "notes": "Nouveau module QCM : tests d'entrée et de sortie des cours, satisfaction, séance en direct sur les téléphones des élèves (QR code, sorties de page, faire sonner), résultats et progression. Pastilles C et P recentrées.",
+  "apk": "AssistantFormateur-0.17.0.apk",
+  "apkSha256": "5d0809008630d5c85b7628f5c8ce5b53e4361f8b75c7db325fd7f04da85d4e02"
 }
