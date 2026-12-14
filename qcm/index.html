@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex">
+<title>QCM</title>
+<style>
+  :root { --vert: #2F6B5A; --vert-fonce: #2F5D50; --fond: #F4F7F6; --texte: #1C2A25; --gris: #5C6B66; --rouge: #C0182F; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fond); color: var(--texte);
+         font-size: 18px; line-height: 1.4; -webkit-user-select: none; user-select: none; }
+  header { background: var(--vert-fonce); color: #fff; padding: 14px 18px; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; }
+  header small { font-weight: 500; opacity: .85; }
+  main { max-width: 640px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 6px 0 14px; }
+  p.aide { color: var(--gris); margin: 0 0 16px; }
+  .carte { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  button { font: inherit; border: 0; border-radius: 12px; cursor: pointer; }
+  .nom { display: block; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 8px; background: #fff; border: 2px solid #DDE5E2; }
+  .choix { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; padding: 14px 16px; margin: 0 0 10px; background: #fff; border: 2px solid #DDE5E2; }
+  .choix .case { flex: 0 0 26px; height: 26px; border: 2px solid #9AAAA4; border-radius: 50%; }
+  .choix.multi .case { border-radius: 6px; }
+  .choix.on { border-color: var(--vert); background: #E8F2EE; }
+  .choix.on .case { background: var(--vert); border-color: var(--vert); box-shadow: inset 0 0 0 4px #fff; }
+  .principal { display: block; width: 100%; padding: 16px; margin-top: 14px; background: var(--vert); color: #fff; font-weight: 700; font-size: 19px; }
+  .principal:disabled { background: #A9B8B3; }
+  .echelle { display: flex; gap: 6px; }
+  .echelle button { flex: 1; padding: 10px 2px; background: #fff; border: 2px solid #DDE5E2; font-size: 30px; display: flex; flex-direction: column; align-items: center; }
+  .echelle button span { font-size: 11px; color: var(--gris); margin-top: 4px; text-align: center; }
+  .echelle button.on { border-color: var(--vert); background: #E8F2EE; }
+  textarea { width: 100%; min-height: 120px; font: inherit; padding: 12px; border-radius: 12px; border: 2px solid #DDE5E2; -webkit-user-select: text; user-select: text; }
+  .enonce { font-size: 20px; font-weight: 600; margin: 0 0 14px; white-space: pre-wrap; }
+  .enonce-img { display: block; max-width: 100%; max-height: 40vh; margin: 0 auto 14px; border-radius: 10px; }
+  .barre { height: 6px; background: #DDE5E2; border-radius: 3px; margin: 0 0 16px; overflow: hidden; }
+  .barre div { height: 100%; background: var(--vert); }
+  .centre { text-align: center; padding: 40px 10px; }
+  .grand { font-size: 56px; }
+  .alerte { background: #FCEBED; color: var(--rouge); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; font-weight: 600; }
+  #appel { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
+           color: #fff; font-size: 34px; font-weight: 800; text-align: center; z-index: 10; padding: 20px; }
+  #appel.on { display: flex; animation: clignote .35s steps(1) infinite; }
+  @keyframes clignote { 0% { background: #C0182F; } 50% { background: #FFB800; color: #000; } }
+  .petit { font-size: 14px; color: var(--gris); }
+</style>
+</head>
+<body>
+<header><span id="titre">QCM</span><small id="info"></small></header>
+<main id="ecran"><div class="centre">Chargement…</div></main>
+<div id="appel"><div>📣</div><div id="appel-nom"></div><div style="font-size:20px;margin-top:10px">Lève la main !</div></div>
+<script>
+"use strict";
+// Page des apprenants : QCM en direct (Firebase Realtime Database, API REST, sans bibliothèque).
+const P = new URLSearchParams(location.search);
+const SID = P.get("s"), DB = P.get("d"), KEY = P.get("k");
+// Essais seulement : émulateurs Firebase locaux (« emu » = hôte de l'authentification, « ns » = nom de la base).
+const EMU = P.get("emu"), NS = P.get("ns");
+const BASE = (EMU ? "http://" : "https://") + DB;
+const AUTH = (s) => EMU ? "http://" + EMU + "/" + s + ".googleapis.com" : "https://" + s + ".googleapis.com";
+const $ = (id) => document.getElementById(id);
+const ecran = $("ecran");
+let jeton = "", expire = 0, uid = "", pid = "", info = null, moi = null, verrou = null;
+let ordre = [], index = 0, debutPage = Date.now(), sortieCle = null, horsPage = false;
+
+function echap(t) { return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function afficher(html) { ecran.innerHTML = html; window.scrollTo(0, 0); }
+function erreur(msg) { afficher('<div class="carte centre"><div class="grand">⚠️</div><p>' + echap(msg) + "</p></div>"); }
+
+// --- Connexion anonyme (le jeton est gardé dans le téléphone pour reprendre après un rechargement) ---
+async function connecter() {
+  if (jeton && Date.now() < expire) return jeton;
+  const cle = "qcm-jeton-" + KEY;
+  const garde = localStorage.getItem(cle);
+  let r, j;
+  if (garde) {
+    r = await fetch(AUTH("securetoken") + "/v1/token?key=" + KEY, {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(garde) });
+    if (r.ok) { j = await r.json(); jeton = j.id_token; uid = j.user_id; localStorage.setItem(cle, j.refresh_token); }
+  }
+  if (!jeton || !r || !r.ok) {
+    r = await fetch(AUTH("identitytoolkit") + "/v1/accounts:signUp?key=" + KEY, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
+    if (!r.ok) throw new Error("Connexion impossible.");
+    j = await r.json(); jeton = j.idToken; uid = j.localId; localStorage.setItem(cle, j.refreshToken);
+  }
+  expire = Date.now() + 50 * 60 * 1000;
+  return jeton;
+}
+
+async function url(chemin) { return BASE + "/" + chemin + ".json?" + (NS ? "ns=" + encodeURIComponent(NS) + "&" : "") + "auth=" + (await connecter()); }
+async function lire(chemin) { const r = await fetch(await url(chemin)); if (!r.ok) throw new Error(r.status); return r.json(); }
+async function ecrire(chemin, valeur, garder) {
+  const r = await fetch(await url(chemin), { method: "PUT", body: JSON.stringify(valeur), keepalive: !!garder });
+  if (!r.ok) throw new Error(r.status);
+}
+const MAINTENANT = { ".sv": "timestamp" };
+
+// Suit une valeur en direct (EventSource) ; reconnexion automatique, jeton renouvelé.
+const sources = [];
+function toutArreter() { sources.forEach((f) => f()); }
+function suivre(chemin, rappel) {
+  let source = null, valeur, arrete = false;
+  sources.push(() => { arrete = true; if (source) source.close(); });
+  async function ouvrir() {
+    if (arrete) return;
+    source = new EventSource(await url(chemin));
+    const surEvt = (e, fusion) => {
+      const d = JSON.parse(e.data);
+      if (d.path === "/") valeur = fusion ? Object.assign({}, valeur, d.data) : d.data;
+      else if (typeof valeur === "object" && valeur) {
+        const k = d.path.split("/").filter(Boolean);
+        let o = valeur;
+        for (let i = 0; i < k.length - 1; i++) o = o[k[i]] = o[k[i]] || {};
+        o[k[k.length - 1]] = d.data;
+      }
+      rappel(valeur);
+    };
+    source.addEventListener("put", (e) => surEvt(e, false));
+    source.addEventListener("patch", (e) => surEvt(e, true));
+    source.addEventListener("auth_revoked", () => { source.close(); expire = 0; ouvrir(); });
+    source.addEventListener("cancel", () => source.close());
+    source.onerror = () => { if (source.readyState === 2 && !arrete) setTimeout(ouvrir, 2000); };
+  }
+  ouvrir();
+}
+
+// --- Démarrage ---
+async function demarrer() {
+  if (!SID || !DB || !KEY) return erreur("Lien incomplet : scanne à nouveau le QR code.");
+  try {
+    await connecter();
+    info = await lire("seances/" + SID + "/info");
+  } catch (e) { return erreur("Impossible de rejoindre la séance. Vérifie ta connexion internet puis recharge la page."); }
+  if (!info) return erreur("Cette séance n'existe pas ou elle est terminée.");
+  info.questions = Object.values(info.questions || {});
+  $("titre").textContent = info.titre || "QCM";
+  $("info").textContent = [info.moment, info.classe].filter(Boolean).join(" · ");
+  if (info.etat === "fini") return erreur("Cette séance est terminée.");
+  if (info.anonyme) {
+    pid = uid;
+    moi = await lire("seances/" + SID + "/participants/" + pid).catch(() => null);
+    if (!moi) {
+      moi = { uid, nom: "", debut: MAINTENANT };
+      await ecrire("seances/" + SID + "/participants/" + pid, moi);
+    }
+    return entrer();
+  }
+  pid = localStorage.getItem("qcm-" + SID) || "";
+  if (pid) {
+    moi = await lire("seances/" + SID + "/participants/" + pid).catch(() => null);
+    if (moi && moi.uid === uid) return entrer();
+    pid = "";
+  }
+  choisirNom();
+}
+
+function choisirNom() {
+  const noms = Object.entries(info.noms || {}).sort((a, b) => a[1].localeCompare(b[1], "fr"));
+  afficher('<h1>Qui es-tu ?</h1><p class="aide">Touche ton prénom. Attention : ton formateur peut faire sonner ton téléphone pour vérifier.</p>' +
+    noms.map(([id, n]) => '<button class="nom" data-id="' + echap(id) + '">' + echap(n) + "</button>").join(""));
+  ecran.querySelectorAll(".nom").forEach((b) => b.onclick = () => confirmer(b.dataset.id, info.noms[b.dataset.id]));
+}
+
+function confirmer(id, nom) {
+  afficher('<div class="carte centre"><p>Tu es bien</p><h1>' + echap(nom) + '</h1><button class="principal" id="oui">Oui, c\'est moi</button>' +
+    '<button class="principal" id="non" style="background:#fff;color:var(--texte);border:2px solid #DDE5E2">Non, revenir</button></div>');
+  $("non").onclick = choisirNom;
+  $("oui").onclick = async () => {
+    $("oui").disabled = true;
+    try {
+      moi = { uid, nom, debut: MAINTENANT };
+      await ecrire("seances/" + SID + "/participants/" + id, moi);
+      pid = id;
+      localStorage.setItem("qcm-" + SID, id);
+      entrer();
+    } catch (e) {
+      afficher('<div class="carte centre"><div class="grand">✋</div><h1>Ce prénom est déjà pris</h1><p>Appelle ton formateur.</p>' +
+        '<button class="principal" id="retour">Revenir à la liste</button></div>');
+      $("retour").onclick = choisirNom;
+    }
+  };
+}
+
+// --- Séance ---
+function entrer() {
+  surveillerSorties();
+  garderEcranAllume();
+  suivre("seances/" + SID + "/participants/" + pid + "/appel", (t) => { if (typeof t === "number" && t > debutPage - 5000) sonner(); });
+  suivre("seances/" + SID + "/info/etat", (etat) => {
+    info.etat = etat;
+    if (etat === "ouvert") { if (!ordre.length) commencer(); }
+    else if (etat === "fini" || etat == null) { toutArreter(); if (!document.getElementById("fini")) afficher('<div class="carte centre" id="fini"><div class="grand">🏁</div><h1>Séance terminée</h1><p>Tu peux poser ton téléphone.</p></div>'); }
+    else attendre();
+  });
+}
+
+function attendre() {
+  afficher('<div class="carte centre"><div class="grand">⏳</div><h1>' + (moi.nom ? "Bonjour " + echap(moi.nom) + " !" : "Bienvenue !") +
+    '</h1><p>Attends le signal de ton formateur.</p><p class="petit">Reste sur cette page : si tu la quittes, ton formateur le voit.</p></div>');
+}
+
+// Tirage pseudo-aléatoire stable pour un apprenant (même ordre s'il recharge la page).
+function melange(liste, graine) {
+  let h = 2166136261;
+  for (const c of graine) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const a = liste.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909);
+    const j = ((h >>> 0) % (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function commencer() {
+  const qs = info.questions;
+  ordre = info.melanger ? melange(qs.map((_, i) => i), pid + SID) : qs.map((_, i) => i);
+  const fait = await lire("seances/" + SID + "/participants/" + pid).catch(() => null) || {};
+  const deja = new Set([...Object.keys(fait.reponses || {}), ...Object.keys(fait.textes || {})]);
+  if (fait.fin) return fin();
+  index = 0;
+  while (index < ordre.length && deja.has(qs[ordre[index]].id)) index++;
+  question();
+}
+
+async function question() {
+  if (index >= ordre.length) return fin();
+  const q = info.questions[ordre[index]];
+  const choix = Object.values(q.choix || {});
+  const ordreChoix = info.melanger ? melange(choix.map((_, i) => i), pid + q.id) : choix.map((_, i) => i);
+  const avertissement = sortiesVues > 0 ? '<div class="alerte">Tu as quitté la page ' + sortiesVues + " fois : ton formateur le voit.</div>" : "";
+  let corps = "";
+  if (q.type === "echelle") {
+    const smileys = ["😞", "🙁", "😐", "🙂", "😃"], lib = ["Pas du tout", "Plutôt pas", "Moyen", "Plutôt oui", "Tout à fait"];
+    corps = '<div class="echelle">' + smileys.map((s, i) => '<button data-i="' + i + '">' + s + "<span>" + lib[i] + "</span></button>").join("") + "</div>";
+  } else if (q.type === "texte") {
+    corps = '<textarea id="texte" placeholder="Ta réponse…"></textarea>';
+  } else {
+    corps = (q.multiple ? '<p class="aide">Plusieurs réponses possibles.</p>' : "") +
+      ordreChoix.map((i) => '<button class="choix' + (q.multiple ? " multi" : "") + '" data-i="' + i + '"><span class="case"></span><span>' + echap(choix[i]) + "</span></button>").join("");
+  }
+  afficher(avertissement + '<div class="barre"><div style="width:' + Math.round(index * 100 / ordre.length) + '%"></div></div>' +
+    '<p class="petit">Question ' + (index + 1) + " / " + ordre.length + "</p>" +
+    '<div class="carte"><p class="enonce">' + echap(q.texte) + "</p>" + (q.image ? '<img class="enonce-img" id="img" alt="">' : "") + corps +
+    '<button class="principal" id="valider" disabled>Valider</button></div>');
+  if (q.image) lire("seances/" + SID + "/images/" + q.id).then((d) => { if (d && $("img")) $("img").src = d; }).catch(() => {});
+  const choisis = new Set();
+  const valider = $("valider");
+  if (q.type === "texte") {
+    $("texte").oninput = () => valider.disabled = !$("texte").value.trim();
+  } else {
+    ecran.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (q.type === "choix" && q.multiple) { choisis.has(i) ? choisis.delete(i) : choisis.add(i); b.classList.toggle("on"); }
+      else { choisis.clear(); choisis.add(i); ecran.querySelectorAll("[data-i]").forEach((x) => x.classList.toggle("on", x === b)); }
+      valider.disabled = choisis.size === 0;
+    });
+  }
+  valider.onclick = async () => {
+    valider.disabled = true;
+    try {
+      if (q.type === "texte") await ecrire("seances/" + SID + "/participants/" + pid + "/textes/" + q.id, $("texte").value.trim().slice(0, 2000));
+      else await ecrire("seances/" + SID + "/participants/" + pid + "/reponses/" + q.id, [...choisis].sort((a, b) => a - b));
+      index++;
+      question();
+    } catch (e) {
+      valider.disabled = false;
+      if (info.etat !== "fini") alerteReseau();
+    }
+  };
+}
+
+function alerteReseau() {
+  const a = document.createElement("div");
+  a.className = "alerte"; a.textContent = "Réponse non envoyée : vérifie ta connexion puis valide à nouveau.";
+  ecran.prepend(a);
+}
+
+async function fin() {
+  try { await ecrire("seances/" + SID + "/participants/" + pid + "/fin", MAINTENANT); } catch (e) {}
+  afficher('<div class="carte centre" id="fini"><div class="grand">✅</div><h1>C\'est terminé !</h1><p>Tes réponses sont envoyées. Pose ton téléphone et attends les consignes.</p></div>');
+}
+
+// --- Sorties de la page (autre appli, autre onglet, écran partagé) ---
+let sortiesVues = 0;
+function surveillerSorties() {
+  const verifier = () => {
+    const dehors = document.visibilityState === "hidden" || !document.hasFocus();
+    if (dehors === horsPage) return;
+    horsPage = dehors;
+    const base = "seances/" + SID + "/participants/" + pid;
+    if (dehors) {
+      sortieCle = Date.now().toString(36);
+      ecrire(base + "/sorties/" + sortieCle, { d: MAINTENANT }, true).catch(() => {});
+      ecrire(base + "/horsPage", true, true).catch(() => {});
+    } else {
+      if (sortieCle) ecrire(base + "/sorties/" + sortieCle + "/f", MAINTENANT).catch(() => {});
+      ecrire(base + "/horsPage", false).catch(() => {});
+      sortiesVues++;
+      if (info.etat === "ouvert" && !document.getElementById("fini")) {
+        const a = document.createElement("div");
+        a.className = "alerte"; a.textContent = "Tu as quitté la page : ton formateur est prévenu.";
+        ecran.querySelector(".alerte")?.remove();
+        ecran.prepend(a);
+      }
+    }
+  };
+  let minuterie = null;
+  const differe = () => { clearTimeout(minuterie); minuterie = setTimeout(verifier, 600); };
+  document.addEventListener("visibilitychange", verifier);
+  window.addEventListener("pagehide", verifier);
+  window.addEventListener("blur", differe);
+  window.addEventListener("focus", verifier);
+}
+
+// L'écran qui s'éteint ne compte pas comme une sortie : on le garde allumé quand c'est possible.
+async function garderEcranAllume() {
+  try {
+    if (!("wakeLock" in navigator)) return;
+    verrou = await navigator.wakeLock.request("screen");
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible") verrou = await navigator.wakeLock.request("screen").catch(() => null);
+    });
+  } catch (e) {}
+}
+
+// --- « Faire sonner » demandé par le formateur ---
+function sonner() {
+  $("appel-nom").textContent = moi.nom || "";
+  $("appel").classList.add("on");
+  if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400, 150, 800]);
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.25, ctx.currentTime);
+    o.start(); o.stop(ctx.currentTime + 1.2);
+  } catch (e) {}
+  setTimeout(() => $("appel").classList.remove("on"), 4000);
+}
+
+demarrer();
+</script>
+</body>
+</html>
