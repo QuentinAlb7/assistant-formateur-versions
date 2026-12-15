@@ -41,6 +41,14 @@
   #appel { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
            color: #fff; font-size: 34px; font-weight: 800; text-align: center; z-index: 10; padding: 20px; }
   #appel.on { display: flex; animation: clignote .35s steps(1) infinite; }
+  .voile { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 9;
+           background: rgba(20, 10, 12, .92); padding: 20px; }
+  .voile.on { display: flex; }
+  .voile .carte { max-width: 460px; width: 100%; text-align: center; }
+  .voile.rouge .carte { border: 4px solid var(--rouge); }
+  .code { font-size: 34px; letter-spacing: 12px; text-align: center; width: 100%; padding: 10px; border-radius: 12px;
+          border: 2px solid #DDE5E2; font-family: inherit; -webkit-user-select: text; user-select: text; }
+  .faux { color: var(--rouge); font-weight: 600; min-height: 24px; margin: 8px 0 0; }
   @keyframes clignote { 0% { background: #C0182F; } 50% { background: #FFB800; color: #000; } }
   .petit { font-size: 14px; color: var(--gris); }
 </style>
@@ -49,6 +57,7 @@
 <header><span id="titre">QCM</span><small id="info"></small></header>
 <main id="ecran"><div class="centre">Chargement…</div></main>
 <div id="appel"><div>📣</div><div id="appel-nom"></div><div style="font-size:20px;margin-top:10px">Lève la main !</div></div>
+<div id="voile" class="voile"><div class="carte" id="voile-carte"></div></div>
 <script>
 "use strict";
 // Page des apprenants : QCM en direct (Firebase Realtime Database, API REST, sans bibliothèque).
@@ -61,7 +70,7 @@ const AUTH = (s) => EMU ? "http://" + EMU + "/" + s + ".googleapis.com" : "https
 const $ = (id) => document.getElementById(id);
 const ecran = $("ecran");
 let jeton = "", expire = 0, uid = "", pid = "", info = null, moi = null, verrou = null;
-let ordre = [], index = 0, debutPage = Date.now(), sortieCle = null, horsPage = false;
+let ordre = [], index = 0, debutPage = Date.now(), horsPage = false;
 
 function echap(t) { return String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function afficher(html) { ecran.innerHTML = html; window.scrollTo(0, 0); }
@@ -96,6 +105,15 @@ async function ecrire(chemin, valeur, garder) {
   if (!r.ok) throw new Error(r.status);
 }
 const MAINTENANT = { ".sv": "timestamp" };
+
+// Écritures envoyées une par une, dans l'ordre (sur téléphone, une écriture lancée en quittant la page
+// peut partir en retard : sans file d'attente, elle écraserait celle du retour).
+let chaine = Promise.resolve();
+function envoyer(chemin, valeur, garder) {
+  const p = chaine.then(() => ecrire(chemin, valeur, garder));
+  chaine = p.catch(() => {});
+  return p;
+}
 
 // Suit une valeur en direct (EventSource) ; reconnexion automatique, jeton renouvelé.
 const sources = [];
@@ -184,16 +202,28 @@ function confirmer(id, nom) {
 }
 
 // --- Séance ---
-function entrer() {
+const MOI = () => "seances/" + SID + "/participants/" + pid;
+let sortiesComptees = 0, pardon = 0, exclu = false, appel = null, dernierAppelVu = 0, commence = false;
+const MAX = () => info.anonyme ? 0 : (+info.sortiesMax || 0);
+
+async function entrer() {
+  const fait = await lire(MOI()).catch(() => null) || {};
+  pardon = +fait.pardon || 0;
+  sortiesComptees = Object.values(fait.sorties || {}).filter((x) => x && x.d && (!x.f || x.f - x.d >= 2000)).length;
+  exclu = !!fait.exclu;
   surveillerSorties();
   garderEcranAllume();
-  suivre("seances/" + SID + "/participants/" + pid + "/appel", (t) => { if (typeof t === "number" && t > debutPage - 5000) sonner(); });
+  suivre(MOI() + "/appel", (a) => surAppel(a));
   suivre("seances/" + SID + "/info/etat", (etat) => {
     info.etat = etat;
-    if (etat === "ouvert") { if (!ordre.length) commencer(); }
-    else if (etat === "fini" || etat == null) { toutArreter(); if (!document.getElementById("fini")) afficher('<div class="carte centre" id="fini"><div class="grand">🏁</div><h1>Séance terminée</h1><p>Tu peux poser ton téléphone.</p></div>'); }
+    if (etat === "ouvert") { if (!commence) { commence = true; commencer(); } }
+    else if (etat === "fini" || etat == null) {
+      toutArreter(); fermerVoile();
+      if (!document.getElementById("fini")) afficher('<div class="carte centre" id="fini"><div class="grand">🏁</div><h1>Séance terminée</h1><p>Tu peux poser ton téléphone.</p></div>');
+    }
     else attendre();
   });
+  if (exclu) voileExclu();
 }
 
 function attendre() {
@@ -214,11 +244,14 @@ function melange(liste, graine) {
   return a;
 }
 
+function enCours() { return info.etat === "ouvert" && !exclu && !document.getElementById("fini"); }
+
 async function commencer() {
   const qs = info.questions;
   ordre = info.melanger ? melange(qs.map((_, i) => i), pid + SID) : qs.map((_, i) => i);
-  const fait = await lire("seances/" + SID + "/participants/" + pid).catch(() => null) || {};
+  const fait = await lire(MOI()).catch(() => null) || {};
   const deja = new Set([...Object.keys(fait.reponses || {}), ...Object.keys(fait.textes || {})]);
+  if (fait.exclu) { exclu = true; return voileExclu(); }
   if (fait.fin) return fin();
   index = 0;
   while (index < ordre.length && deja.has(qs[ordre[index]].id)) index++;
@@ -230,7 +263,6 @@ async function question() {
   const q = info.questions[ordre[index]];
   const choix = Object.values(q.choix || {});
   const ordreChoix = info.melanger ? melange(choix.map((_, i) => i), pid + q.id) : choix.map((_, i) => i);
-  const avertissement = sortiesVues > 0 ? '<div class="alerte">Tu as quitté la page ' + sortiesVues + " fois : ton formateur le voit.</div>" : "";
   let corps = "";
   if (q.type === "echelle") {
     const smileys = ["😞", "🙁", "😐", "🙂", "😃"], lib = ["Pas du tout", "Plutôt pas", "Moyen", "Plutôt oui", "Tout à fait"];
@@ -241,7 +273,7 @@ async function question() {
     corps = (q.multiple ? '<p class="aide">Plusieurs réponses possibles.</p>' : "") +
       ordreChoix.map((i) => '<button class="choix' + (q.multiple ? " multi" : "") + '" data-i="' + i + '"><span class="case"></span><span>' + echap(choix[i]) + "</span></button>").join("");
   }
-  afficher(avertissement + '<div class="barre"><div style="width:' + Math.round(index * 100 / ordre.length) + '%"></div></div>' +
+  afficher(bandeauSorties() + '<div class="barre"><div style="width:' + Math.round(index * 100 / ordre.length) + '%"></div></div>' +
     '<p class="petit">Question ' + (index + 1) + " / " + ordre.length + "</p>" +
     '<div class="carte"><p class="enonce">' + echap(q.texte) + "</p>" + (q.image ? '<img class="enonce-img" id="img" alt="">' : "") + corps +
     '<button class="principal" id="valider" disabled>Valider</button></div>');
@@ -259,10 +291,11 @@ async function question() {
     });
   }
   valider.onclick = async () => {
+    if (exclu || verrouille()) return;
     valider.disabled = true;
     try {
-      if (q.type === "texte") await ecrire("seances/" + SID + "/participants/" + pid + "/textes/" + q.id, $("texte").value.trim().slice(0, 2000));
-      else await ecrire("seances/" + SID + "/participants/" + pid + "/reponses/" + q.id, [...choisis].sort((a, b) => a - b));
+      if (q.type === "texte") await envoyer(MOI() + "/textes/" + q.id, $("texte").value.trim().slice(0, 2000));
+      else await envoyer(MOI() + "/reponses/" + q.id, [...choisis].sort((a, b) => a - b));
       index++;
       question();
     } catch (e) {
@@ -272,6 +305,14 @@ async function question() {
   };
 }
 
+function bandeauSorties() {
+  const n = sortiesComptees - pardon;
+  if (n <= 0) return "";
+  const reste = MAX() ? MAX() - n : 0;
+  return '<div class="alerte">Tu as quitté la page ' + n + " fois : ton formateur le voit." +
+    (reste === 1 ? " Dernière chance avant l'arrêt de ton QCM." : "") + "</div>";
+}
+
 function alerteReseau() {
   const a = document.createElement("div");
   a.className = "alerte"; a.textContent = "Réponse non envoyée : vérifie ta connexion puis valide à nouveau.";
@@ -279,40 +320,133 @@ function alerteReseau() {
 }
 
 async function fin() {
-  try { await ecrire("seances/" + SID + "/participants/" + pid + "/fin", MAINTENANT); } catch (e) {}
+  try { await envoyer(MOI() + "/fin", MAINTENANT); } catch (e) {}
   afficher('<div class="carte centre" id="fini"><div class="grand">✅</div><h1>C\'est terminé !</h1><p>Tes réponses sont envoyées. Pose ton téléphone et attends les consignes.</p></div>');
 }
 
 // --- Sorties de la page (autre appli, autre onglet, écran partagé) ---
-let sortiesVues = 0;
+// Une sortie de moins de 2 secondes ne compte pas (volet des notifications, fausse manipulation).
 function surveillerSorties() {
+  let debutSortie = 0, cle = null, focusPerdu = false;
   const verifier = () => {
-    const dehors = document.visibilityState === "hidden" || !document.hasFocus();
+    const dehors = document.visibilityState === "hidden" || focusPerdu;
     if (dehors === horsPage) return;
+    if (dehors && !enCours()) return;
     horsPage = dehors;
-    const base = "seances/" + SID + "/participants/" + pid;
     if (dehors) {
-      sortieCle = Date.now().toString(36);
-      ecrire(base + "/sorties/" + sortieCle, { d: MAINTENANT }, true).catch(() => {});
-      ecrire(base + "/horsPage", true, true).catch(() => {});
-    } else {
-      if (sortieCle) ecrire(base + "/sorties/" + sortieCle + "/f", MAINTENANT).catch(() => {});
-      ecrire(base + "/horsPage", false).catch(() => {});
-      sortiesVues++;
-      if (info.etat === "ouvert" && !document.getElementById("fini")) {
-        const a = document.createElement("div");
-        a.className = "alerte"; a.textContent = "Tu as quitté la page : ton formateur est prévenu.";
-        ecran.querySelector(".alerte")?.remove();
-        ecran.prepend(a);
-      }
+      debutSortie = Date.now();
+      cle = debutSortie.toString(36);
+      envoyer(MOI() + "/sorties/" + cle + "/d", debutSortie, true).catch(() => {});
+      envoyer(MOI() + "/horsPage", true, true).catch(() => {});
+      return;
     }
+    const retour = Date.now();
+    if (cle) {
+      envoyer(MOI() + "/sorties/" + cle + "/d", debutSortie).catch(() => {});
+      envoyer(MOI() + "/sorties/" + cle + "/f", retour).catch(() => {});
+    }
+    envoyer(MOI() + "/horsPage", false).catch(() => {});
+    cle = null;
+    if (retour - debutSortie < 2000 || !enCours()) return;
+    sortiesComptees++;
+    sanction();
   };
   let minuterie = null;
-  const differe = () => { clearTimeout(minuterie); minuterie = setTimeout(verifier, 600); };
-  document.addEventListener("visibilitychange", verifier);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") focusPerdu = false; verifier(); });
   window.addEventListener("pagehide", verifier);
-  window.addEventListener("blur", differe);
-  window.addEventListener("focus", verifier);
+  window.addEventListener("blur", () => { clearTimeout(minuterie); minuterie = setTimeout(() => { focusPerdu = !document.hasFocus(); verifier(); }, 600); });
+  window.addEventListener("focus", () => { clearTimeout(minuterie); focusPerdu = false; verifier(); });
+  window.addEventListener("pointerdown", () => { if (focusPerdu) { focusPerdu = false; verifier(); } });
+}
+
+// Avertissement, dernière chance, puis arrêt du QCM avec 0.
+function sanction() {
+  const n = sortiesComptees - pardon, max = MAX();
+  if (max && n >= max) {
+    exclu = true;
+    envoyer(MOI() + "/exclu", MAINTENANT).catch(() => {});
+    envoyer(MOI() + "/fin", MAINTENANT).catch(() => {});
+    if (navigator.vibrate) navigator.vibrate([600, 200, 600]);
+    return voileExclu();
+  }
+  const derniere = max && max - n === 1;
+  ouvrirVoile(derniere ? "rouge" : "",
+    '<div class="grand">' + (derniere ? "🚨" : "👀") + "</div>" +
+    (derniere
+      ? "<h1>Dernière chance !</h1><p>Tu as encore quitté la page. <b>Si tu recommences, ton QCM s'arrête avec la note de 0.</b></p>"
+      : "<h1>Tu as quitté la page</h1><p>Ton formateur est averti." + (max ? " Au bout de " + max + " sorties, ton QCM s'arrête avec la note de 0." : "") + "</p>") +
+    '<button class="principal" id="compris">J\'ai compris</button>');
+  $("compris").onclick = () => { fermerVoile(); question(); };
+}
+
+function ouvrirVoile(classe, html) {
+  $("voile").className = "voile on " + classe;
+  $("voile-carte").innerHTML = html;
+}
+function fermerVoile() { $("voile").className = "voile"; }
+
+function voileExclu() {
+  ouvrirVoile("rouge", '<div class="grand">⛔</div><h1>QCM arrêté</h1><p>Tu as quitté la page trop souvent : ta note est <b>0</b>.</p>' +
+    '<p class="petit">Seul ton formateur peut te réintégrer. Demande-lui le code :</p>' + champCode());
+  brancherCode();
+}
+
+// --- « Faire sonner » : vibration, écran qui clignote, puis écran bloqué jusqu'au code du formateur ---
+function verrouille() { return !!(appel && appel.h && !appel.ok); }
+
+function surAppel(a) {
+  appel = a || null;
+  if (!appel || appel.ok) {
+    if (!exclu) fermerVoile();
+    return;
+  }
+  const t = +appel.t || 0;
+  const nouveau = t > dernierAppelVu && t > debutPage - 5000;
+  dernierAppelVu = Math.max(dernierAppelVu, t);
+  if (appel.reint) return exclu ? voileExclu() : undefined;
+  if (nouveau) sonner();
+  setTimeout(voileBloque, nouveau ? 3500 : 0);
+}
+
+function voileBloque() {
+  if (!verrouille() || exclu) return;
+  ouvrirVoile("rouge", '<div class="grand">✋</div><h1>' + echap(moi.nom || "") + '</h1><p><b>Ton formateur t\'appelle.</b> Va le voir : il te donnera le code pour continuer.</p>' + champCode());
+  brancherCode();
+}
+
+function champCode() {
+  return '<input id="code" class="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">' +
+    '<p class="faux" id="faux"></p><button class="principal" id="ok-code">Débloquer</button>';
+}
+
+async function empreinte(code) {
+  const o = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code + ":" + SID + ":" + pid));
+  return [...new Uint8Array(o)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function brancherCode() {
+  const valider = async () => {
+    const code = $("code").value.trim();
+    if (!appel || !appel.h || (await empreinte(code)) !== appel.h) {
+      $("faux").textContent = "Code incorrect.";
+      $("code").value = "";
+      return;
+    }
+    const reint = !!appel.reint;
+    appel.ok = true;
+    envoyer(MOI() + "/appel/ok", MAINTENANT).catch(() => {});
+    fermerVoile();
+    if (reint && exclu) {
+      exclu = false;
+      pardon = sortiesComptees;
+      await envoyer(MOI() + "/pardon", pardon).catch(() => {});
+      await envoyer(MOI() + "/exclu", null).catch(() => {});
+      await envoyer(MOI() + "/fin", null).catch(() => {});
+      commencer();
+    }
+  };
+  $("ok-code").onclick = valider;
+  $("code").onkeydown = (e) => { if (e.key === "Enter") valider(); };
 }
 
 // L'écran qui s'éteint ne compte pas comme une sortie : on le garde allumé quand c'est possible.
@@ -326,7 +460,6 @@ async function garderEcranAllume() {
   } catch (e) {}
 }
 
-// --- « Faire sonner » demandé par le formateur ---
 function sonner() {
   $("appel-nom").textContent = moi.nom || "";
   $("appel").classList.add("on");
@@ -338,7 +471,7 @@ function sonner() {
     g.gain.setValueAtTime(0.25, ctx.currentTime);
     o.start(); o.stop(ctx.currentTime + 1.2);
   } catch (e) {}
-  setTimeout(() => $("appel").classList.remove("on"), 4000);
+  setTimeout(() => $("appel").classList.remove("on"), 3500);
 }
 
 demarrer();

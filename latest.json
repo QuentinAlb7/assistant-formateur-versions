@@ -1,8 +1,8 @@
 {
-  "version": "0.17.0",
-  "fichier": "AssistantFormateur-Setup-0.17.0.exe",
-  "sha256": "c581a676782c8526b8e263571a58457f6d5ebe481425288c523008a6c474b8e0",
-  "notes": "Nouveau module QCM : tests d'entrée et de sortie des cours, satisfaction, séance en direct sur les téléphones des élèves (QR code, sorties de page, faire sonner), résultats et progression. Pastilles C et P recentrées.",
-  "apk": "AssistantFormateur-0.17.0.apk",
-  "apkSha256": "5d0809008630d5c85b7628f5c8ce5b53e4361f8b75c7db325fd7f04da85d4e02"
+  "version": "0.17.1",
+  "fichier": "AssistantFormateur-Setup-0.17.1.exe",
+  "sha256": "4f038a571947b43750cf502868d54538e06b5c71bc2724996d2dc9dc3b9ffa98",
+  "notes": "Menu rangé (Préparer, Mes classes, Organiser). QCM : écran bloqué avec code quand tu fais sonner un élève, avertissements puis arrêt avec 0 après trop de sorties, temps hors page corrigé.",
+  "apk": "AssistantFormateur-0.17.1.apk",
+  "apkSha256": "ea6cf80d8d19f7b6a0515ad7657764808151fe740c90828b5d4c600d25d413d7"
 }
