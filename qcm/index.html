@@ -228,7 +228,9 @@ async function entrer() {
 
 function attendre() {
   afficher('<div class="carte centre"><div class="grand">⏳</div><h1>' + (moi.nom ? "Bonjour " + echap(moi.nom) + " !" : "Bienvenue !") +
-    '</h1><p>Attends le signal de ton formateur.</p><p class="petit">Reste sur cette page : si tu la quittes, ton formateur le voit.</p></div>');
+    '</h1><p>Attends le signal de ton formateur.</p><p class="petit">' + (info.anonyme
+      ? "Ce questionnaire est anonyme : ton nom n'est pas demandé et ton formateur ne peut pas savoir qui a répondu quoi. Réponds franchement !"
+      : "Reste sur cette page : si tu la quittes, ton formateur le voit.") + "</p></div>");
 }
 
 // Tirage pseudo-aléatoire stable pour un apprenant (même ordre s'il recharge la page).
@@ -281,7 +283,10 @@ async function question() {
   const choisis = new Set();
   const valider = $("valider");
   if (q.type === "texte") {
-    $("texte").oninput = () => valider.disabled = !$("texte").value.trim();
+    // Réponse écrite facultative : « Passer » tant que rien n'est écrit.
+    valider.disabled = false;
+    valider.textContent = "Passer";
+    $("texte").oninput = () => valider.textContent = $("texte").value.trim() ? "Valider" : "Passer";
   } else {
     ecran.querySelectorAll("[data-i]").forEach((b) => b.onclick = () => {
       const i = +b.dataset.i;
