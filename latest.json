@@ -1,8 +1,8 @@
 {
-  "version": "0.19.1",
-  "fichier": "AssistantFormateur-Setup-0.19.1.exe",
-  "sha256": "30f4eac710abaef607e7f27ec04ca73e6645476bc65157140c98349cec5ef979",
-  "notes": "Cahier de texte : titres des cours, exercices et évaluations CAP préremplis, par niveau et par session (tes saisies ne sont pas modifiées).",
-  "apk": "AssistantFormateur-0.19.1.apk",
-  "apkSha256": "2b524ad842d7343c9c89d250f3cc5b478290ab742537d73b8f600e4f25ac330a"
+  "version": "0.20.0",
+  "fichier": "AssistantFormateur-Setup-0.20.0.exe",
+  "sha256": "f503e8c230f94f8d303543cc999ed9fbc89db1d796ed51542b63088cea1e3edd",
+  "notes": "Priorités (ex To-do) : range tes tâches dans l'ordre en les faisant glisser, sur le PC et le téléphone. Mémo devient Bloc-notes. « À préparer » ne montre que tes classes. Sur PC, la fenêtre s'ouvre toujours agrandie.",
+  "apk": "AssistantFormateur-0.20.0.apk",
+  "apkSha256": "907b41dcf3ced35ad3378ef04a24e2ba3596ac92914527285c77c5eb029a875d"
 }
