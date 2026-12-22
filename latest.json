@@ -1,8 +1,8 @@
 {
-  "version": "0.19.0",
-  "fichier": "AssistantFormateur-Setup-0.19.0.exe",
-  "sha256": "a01af18643e741448193d7816db3ee932f01cb0b146fc9b53dd12521c6206cf9",
-  "notes": "Classes : trombinoscope (import du PDF Yparéo, photo de chaque élève). Planning : congés en orange, RDV perso en rose framboise, formations externes en cyan, formations internes en vert, visites et surveillances d'examen en blanc.",
-  "apk": "AssistantFormateur-0.19.0.apk",
-  "apkSha256": "53cc2b1a3affa2f7aecfa3e1814c7b823a8af459544d17304d5610bdf72b7f19"
+  "version": "0.19.1",
+  "fichier": "AssistantFormateur-Setup-0.19.1.exe",
+  "sha256": "30f4eac710abaef607e7f27ec04ca73e6645476bc65157140c98349cec5ef979",
+  "notes": "Cahier de texte : titres des cours, exercices et évaluations CAP préremplis, par niveau et par session (tes saisies ne sont pas modifiées).",
+  "apk": "AssistantFormateur-0.19.1.apk",
+  "apkSha256": "2b524ad842d7343c9c89d250f3cc5b478290ab742537d73b8f600e4f25ac330a"
 }
