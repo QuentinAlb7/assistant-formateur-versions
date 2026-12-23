@@ -1,8 +1,8 @@
 {
-  "version": "0.21.0",
-  "fichier": "AssistantFormateur-Setup-0.21.0.exe",
-  "sha256": "f02087b2597c7a0920116cb9af89f9fc72bbd46ae439d5f300cc9d3cded039af",
-  "notes": "Nouvelle page d'accueil avec ton prochain cours et les salles. Cahier de texte : textes CAP et programme 2ND préremplis (tes saisies ne sont pas modifiées). Sur PC, l'app s'ouvre au démarrage de Windows (réglable dans Paramètres).",
-  "apk": "AssistantFormateur-0.21.0.apk",
-  "apkSha256": "d00307f4369e99827b7fe385ed1ef6064ecaddfddd63be79dd544d975d137cb0"
+  "version": "0.22.0",
+  "fichier": "AssistantFormateur-Setup-0.22.0.exe",
+  "sha256": "8fb51fa37f1028799bfed01e4205721663cf9f38e6eab80313155a611fd1717d",
+  "notes": "Téléphone : nouveau style comme sur le PC, barre « QCM en cours » pour gérer le QCM lancé sur le PC, et widget à poser sur l'écran d'accueil (planning du jour et « + Note »). PC : fichiers rangés dans l'ordre des numéros dans Ressources, exercices « EX01-02 » et corrigés reconnus.",
+  "apk": "AssistantFormateur-0.22.0.apk",
+  "apkSha256": "a54fe0f2897f8d43b31ac27c5010db87df8b8018da269473dcf740ff7bf0f341"
 }
