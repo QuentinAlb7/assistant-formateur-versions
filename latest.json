@@ -1,8 +1,8 @@
 {
-  "version": "0.22.0",
-  "fichier": "AssistantFormateur-Setup-0.22.0.exe",
-  "sha256": "8fb51fa37f1028799bfed01e4205721663cf9f38e6eab80313155a611fd1717d",
-  "notes": "Téléphone : nouveau style comme sur le PC, barre « QCM en cours » pour gérer le QCM lancé sur le PC, et widget à poser sur l'écran d'accueil (planning du jour et « + Note »). PC : fichiers rangés dans l'ordre des numéros dans Ressources, exercices « EX01-02 » et corrigés reconnus.",
-  "apk": "AssistantFormateur-0.22.0.apk",
-  "apkSha256": "a54fe0f2897f8d43b31ac27c5010db87df8b8018da269473dcf740ff7bf0f341"
+  "version": "0.23.0",
+  "fichier": "AssistantFormateur-Setup-0.23.0.exe",
+  "sha256": "d7960ef5d86ab32d559a07439603f2b6ae56ad9d73af3119f6e07dd420b84100",
+  "notes": "PC : tirage au sort d'un élève en photos et fiche élève (notes, TP, QCM, appréciations de conseil avec brouillon) dans Classes. PC et téléphone : fête du jour, véhicule différent chaque jour et décor de saison sur l'accueil. Téléphone : icône QCM retirée de l'en-tête, la barre « QCM en cours » la remplace.",
+  "apk": "AssistantFormateur-0.23.0.apk",
+  "apkSha256": "6c7e9d235bd4a2eedd18b2e46fdf4fafbd4c1e5f5072cd60bcc033c9d2869670"
 }
